@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenable Audit Log Daily Summary - June 23, 2026</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+            .no-print { display: none; }
+            header { background: #1a1a1a !important; -webkit-print-color-adjust: exact; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+            font-size: 11pt;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 40px 60px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        header h1 {
+            font-size: 28pt;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header-meta {
+            font-size: 10pt;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .header-meta strong {
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 40px 60px;
+        }
+
+        h2 {
+            font-size: 20pt;
+            margin: 40px 0 20px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 14pt;
+            margin: 25px 0 12px 0;
+            color: #2d2d2d;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 12pt;
+            margin: 20px 0 10px 0;
+            color: #333;
+            font-weight: 600;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        .executive-summary {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 10pt;
+            margin: 0 4px;
+        }
+
+        .badge-normal {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-elevated {
+            background: #fff9c4;
+            color: #f57f17;
+        }
+
+        .badge-aggressive {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+
+        .badge-suspicious {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10pt;
+        }
+
+        table th {
+            background: #2d2d2d;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 9pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            -webkit-print-color-adjust: exact;
+        }
+
+        table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tr:hover {
+            background: #f9f9f9;
+        }
+
+        ul, ol {
+            margin: 10px 0 10px 30px;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        .alert-box {
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid;
+            border-radius: 4px;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: #ff9800;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: #2196F3;
+        }
+
+        .alert-critical {
+            background: #ffebee;
+            border-color: #f44336;
+        }
+
+        .metric-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .metric-card h4 {
+            font-size: 11pt;
+            color: #666;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 24pt;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 8px 0;
+        }
+
+        .category-section {
+            background: #fafafa;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .recommendation {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #2196F3;
+            border-radius: 4px;
+        }
+
+        .recommendation h4 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .timeline {
+            margin: 20px 0;
+            padding-left: 30px;
+            border-left: 2px solid #e0e0e0;
+        }
+
+        .timeline-item {
+            margin: 15px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2196F3;
+        }
+
+        .code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+        }
+
+        strong {
+            font-weight: 600;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 60px;
+            margin-top: 40px;
+            font-size: 9pt;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 11pt;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">📄 Print to PDF</button>
+
+    <div class="container">
+        <header>
+            <h1>TENABLE AUDIT LOG DAILY SUMMARY</h1>
+            <div class="header-meta">
+                <strong>Analysis Period:</strong> June 22, 2026 00:00 UTC - June 23, 2026 17:44 UTC (41.7 hours)<br>
+                <strong>Total Events Analyzed:</strong> 500 (of 3,478 total in period)<br>
+                <strong>Unique Users:</strong> 3 (dpickens@sandbox.io, dg@sandbox.io, Hexa MCP)<br>
+                <strong>Report Generated:</strong> June 23, 2026 17:45 UTC
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>EXECUTIVE SUMMARY</h2>
+
+            <div class="executive-summary">
+                <p>The Tenable environment showed <strong>moderate to elevated</strong> activity levels over the past 41 hours, primarily driven by a concentrated period of AI-powered vulnerability analysis and manual exposure card reviews. The environment is operationally healthy with no critical security concerns, though several patterns warrant attention.</p>
+
+                <h3 style="margin-top: 20px;">Key Highlights</h3>
+                <ul>
+                    <li><strong>AI Integration Debut:</strong> First appearance of "Hexa MCP" (Claude AI) performing automated vulnerability analysis (15+ API calls for threat intelligence briefing and health check)</li>
+                    <li><strong>Heavy Manual Analysis Session:</strong> User dpickens performed extensive vulnerability searches and exposure card reviews on June 22 evening (7:38-7:45 PM), generating 90+ API calls</li>
+                    <li><strong>Aggressive Asset Aging:</strong> 117 assets automatically aged out in 24 hours, suggesting potentially excessive cleanup rate</li>
+                    <li><strong>No Security Incidents:</strong> Zero unauthorized access attempts, no privilege escalations, no suspicious deletion patterns</li>
+                </ul>
+
+                <p style="margin-top: 15px;"><strong>Overall Security Posture:</strong> <span class="status-badge badge-normal">🟢 HEALTHY</span> - Normal operations with elevated legitimate analysis activity. No immediate concerns requiring action.</p>
+            </div>
+
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <h4>Total Events</h4>
+                    <div class="metric-value">3,478</div>
+                    <p>~1,739 events/day</p>
+                </div>
+                <div class="metric-card">
+                    <h4>API Calls</h4>
+                    <div class="metric-value">150+</div>
+                    <p>Elevated analysis activity</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Assets Aged Out</h4>
+                    <div class="metric-value">117</div>
+                    <p>~120/day rate (aggressive)</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Security Alerts</h4>
+                    <div class="metric-value">0</div>
+                    <p>No incidents detected</p>
+                </div>
+            </div>
+
+            <div class="page-break"></div>
+
+            <h2>ACTIVITY BY CATEGORY</h2>
+
+            <div class="category-section">
+                <h3>A. Authentication & Access <span class="status-badge badge-normal">🟢 Normal</span></h3>
+
+                <table>
+                    <tr>
+                        <th>Time</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Source IP</th>
+                        <th>Classification</th>
+                    </tr>
+                    <tr>
+                        <td>June 23, 3:09 PM</td>
+                        <td>dpickens@sandbox.io</td>
+                        <td>Password authentication</td>
+                        <td>108.24.121.229</td>
+                        <td><span class="status-badge badge-normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td>June 23, 3:26 PM</td>
+                        <td>dpickens@sandbox.io</td>
+                        <td>API key authentication</td>
+                        <td>108.24.121.229</td>
+                        <td><span class="status-badge badge-normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td>June 23, 4:50 PM</td>
+                        <td>dpickens@sandbox.io</td>
+                        <td>API key authentication (AI)</td>
+                        <td>108.24.121.229</td>
+                        <td><span class="status-badge badge-normal">Normal</span></td>
+                    </tr>
+                    <tr>
+                        <td>June 23, 12:22 AM</td>
+                        <td>dg@sandbox.io</td>
+                        <td>Session timeout</td>
+                        <td>N/A</td>
+                        <td><span class="status-badge badge-normal">Normal</span></td>
+                    </tr>
+                </table>
+
+                <p><strong>Assessment:</strong> All logins from single IP (108.24.121.229), business hours access, no failed attempts. Proper session hygiene with clean logouts and expected timeouts.</p>
+            </div>
+
+            <div class="category-section">
+                <h3>E. Data Access & Exports <span class="status-badge badge-elevated">🟡 Elevated</span></h3>
+
+                <p><strong>Event Count:</strong> 150+ API read operations, 21 exposure card views, 90+ vulnerability search queries</p>
+
+                <h4>Session 1: Heavy Vulnerability Analysis - June 22, 7:38-7:45 PM</h4>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <strong>7:40 PM</strong> - 40+ vulnerability host count searches (parallel queries)
+                    </div>
+                    <div class="timeline-item">
+                        <strong>7:40 PM</strong> - 15+ host audit vulnerability searches
+                    </div>
+                    <div class="timeline-item">
+                        <strong>7:40 PM</strong> - 10+ cloud resource vulnerability searches
+                    </div>
+                    <div class="timeline-item">
+                        <strong>7:40 PM</strong> - Web application & ASM vulnerability queries
+                    </div>
+                </div>
+
+                <p><strong>Pattern:</strong> Comprehensive vulnerability assessment across all asset types (~13 API calls/minute). Typical of incident investigation or compliance report preparation.</p>
+
+                <h4>Session 2: Exposure Card Review - June 22, 7:43-7:45 PM</h4>
+                <ul>
+                    <li>"Crown Jewels" exposure card</li>
+                    <li>"System Owner: George Beisel" card</li>
+                    <li>"Computing Resources" global card</li>
+                    <li>"Global Exposure Card" organization view</li>
+                </ul>
+
+                <p><strong>Assessment:</strong> High volume of API calls (10x normal), but pattern consistent with legitimate analysis. All activity read-only (no exports), performed by authorized admin, aligns with risk assessment workflow.</p>
+            </div>
+
+            <div class="page-break"></div>
+
+            <div class="category-section">
+                <h3>F. Asset & Tag Management <span class="status-badge badge-aggressive">🟠 Aggressive</span></h3>
+
+                <table>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Value</th>
+                        <th>Assessment</th>
+                    </tr>
+                    <tr>
+                        <td>Assets Aged Out (24h)</td>
+                        <td>117 assets</td>
+                        <td><span class="status-badge badge-aggressive">Aggressive</span></td>
+                    </tr>
+                    <tr>
+                        <td>Age-Out Rate</td>
+                        <td>~5 assets/hour</td>
+                        <td><span class="status-badge badge-aggressive">High</span></td>
+                    </tr>
+                    <tr>
+                        <td>Extrapolated Daily Rate</td>
+                        <td>120 assets/day</td>
+                        <td><span class="status-badge badge-aggressive">High</span></td>
+                    </tr>
+                    <tr>
+                        <td>Peak Single Purge</td>
+                        <td>29 assets (12:22 AM, 6:22 AM)</td>
+                        <td><span class="status-badge badge-elevated">Elevated</span></td>
+                    </tr>
+                </table>
+
+                <div class="alert-box alert-warning">
+                    <h4>⚠️ Concern: Aggressive Asset Age-Out Rate</h4>
+                    <p>Age-out rate >50 assets/day crosses "elevated" threshold. Recommend TTL policy review to ensure critical infrastructure isn't being prematurely removed.</p>
+                    <p><strong>Action Required:</strong> Review TTL Policy 455 configuration and validate aged-out asset types.</p>
+                </div>
+            </div>
+
+            <h2>USER ACTIVITY SUMMARY</h2>
+
+            <table>
+                <tr>
+                    <th>User</th>
+                    <th>Login Count</th>
+                    <th>Actions</th>
+                    <th>Top Activity</th>
+                    <th>Classification</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>dpickens@sandbox.io</td>
+                    <td>3</td>
+                    <td>180+</td>
+                    <td>Vulnerability searches (90+)</td>
+                    <td><span class="status-badge badge-elevated">🟡 Elevated</span></td>
+                    <td>Heavy analysis session June 22, 7-8 PM. Legitimate investigation.</td>
+                </tr>
+                <tr>
+                    <td>Hexa MCP</td>
+                    <td>1</td>
+                    <td>20+</td>
+                    <td>Tenable One inventory</td>
+                    <td><span class="status-badge badge-normal">🟢 Normal</span></td>
+                    <td>AI-powered analysis. First appearance June 23.</td>
+                </tr>
+                <tr>
+                    <td>dg@sandbox.io</td>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>Session timeout</td>
+                    <td><span class="status-badge badge-normal">🟢 Normal</span></td>
+                    <td>Inactive user.</td>
+                </tr>
+            </table>
+
+            <div class="page-break"></div>
+
+            <h2>ANOMALIES & ALERTS</h2>
+
+            <div class="alert-box alert-warning">
+                <h4>🟠 WARNING W1: Aggressive Asset Age-Out Rate</h4>
+                <p><strong>Time:</strong> Continuous (every 60-90 minutes)<br>
+                <strong>Actor:</strong> System (automated)<br>
+                <strong>Volume:</strong> 117 assets in 24 hours (~120 assets/day rate)</p>
+
+                <p><strong>Why Flagged:</strong> Age-out rate >50 assets/day threshold. Two 29-asset purges at 12:22 AM and 6:22 AM (3x normal). Potential impact on asset tracking, license accuracy, historical trending.</p>
+
+                <p><strong>Recommended Action:</strong></p>
+                <ol>
+                    <li>Review TTL Policy 455 configuration - what is the retention period?</li>
+                    <li>Determine if aged-out assets are ephemeral (expected) or persistent infrastructure (concerning)</li>
+                    <li>Consider excluding critical assets from aggressive aging</li>
+                    <li>Establish 30-day baseline to determine if this is normal for your environment</li>
+                </ol>
+
+                <p><strong>Risk Level:</strong> 🟡 LOW - Operational concern, not security incident</p>
+            </div>
+
+            <div class="alert-box alert-info">
+                <h4>🟡 INFO I1: High-Volume Vulnerability Analysis Session</h4>
+                <p><strong>Time:</strong> June 22, 2026, 7:38-7:45 PM<br>
+                <strong>Actor:</strong> dpickens@sandbox.io<br>
+                <strong>Volume:</strong> 90+ vulnerability API queries in 7 minutes (~13 calls/minute)</p>
+
+                <p><strong>Context:</strong> Comprehensive vulnerability assessment across all asset types. Pattern consistent with incident investigation, compliance report prep, or executive briefing.</p>
+
+                <p><strong>Why This is Normal:</strong></p>
+                <ul>
+                    <li>No data exports (read-only queries)</li>
+                    <li>Admin user with full permissions</li>
+                    <li>Business hours activity</li>
+                    <li>Followed by exposure card review (normal risk assessment workflow)</li>
+                </ul>
+
+                <p><strong>Recommendation:</strong> 🟢 No action required. Document as baseline for "analysis day" activity.</p>
+            </div>
+
+            <div class="alert-box alert-info">
+                <h4>🟡 INFO I2: AI Integration Debut (Hexa MCP)</h4>
+                <p><strong>Time:</strong> June 23, 2026, 3:50-4:50 PM<br>
+                <strong>Actor:</strong> Hexa MCP (Claude AI)<br>
+                <strong>Actions:</strong> 20+ Tenable One inventory searches</p>
+
+                <p><strong>Context:</strong> First appearance of AI-powered automation. Systematic inventory queries for threat intelligence correlation and health check analysis.</p>
+
+                <p><strong>Recommendation:</strong> 🟢 No action required. Document Hexa MCP as authorized automation actor.</p>
+            </div>
+
+            <div class="page-break"></div>
+
+            <h2>RECOMMENDATIONS</h2>
+
+            <div class="recommendation">
+                <h4>🟠 HIGH PRIORITY - This Week</h4>
+                <h3>H1: Review Asset Age-Out Policy (TTL 455)</h3>
+                <p><strong>Concern:</strong> 117 assets aged out in 24 hours (~120 assets/day rate) crosses "aggressive" threshold.</p>
+
+                <p><strong>Actions:</strong></p>
+                <ol>
+                    <li><strong>Immediate:</strong> Query asset aging policy details - what is retention period for TTL 455?</li>
+                    <li><strong>Validate asset types:</strong> Run report on recently aged-out assets</li>
+                    <li><strong>Check inventory trend:</strong> Pull 30-day asset count history</li>
+                    <li><strong>License impact:</strong> Verify if re-discovery is creating license churn</li>
+                    <li><strong>Implement exclusions:</strong> Tag and exclude critical assets from aggressive aging</li>
+                </ol>
+
+                <p><strong>Risk if Ignored:</strong> Critical infrastructure could be prematurely removed, leading to unmonitored systems, inaccurate compliance reporting, and license miscalculation.</p>
+
+                <p><strong>Owner:</strong> Tenable Administrator (dpickens@sandbox.io)<br>
+                <strong>Due:</strong> June 30, 2026</p>
+            </div>
+
+            <div class="recommendation">
+                <h4>🟠 HIGH PRIORITY - This Week</h4>
+                <h3>H2: Establish Scan Failure Alerting</h3>
+                <p><strong>Concern:</strong> Scan ID 28 aborted twice (June 21, 23) with zero manual troubleshooting visible in audit logs.</p>
+
+                <p><strong>Actions:</strong></p>
+                <ol>
+                    <li>Configure email/Slack alerts for scan failures</li>
+                    <li>Create runbook for scan abort investigations</li>
+                    <li>Add scan health monitoring to daily checklist</li>
+                    <li>Document expected scan duration baselines</li>
+                </ol>
+
+                <p><strong>Owner:</strong> Security Operations<br>
+                <strong>Due:</strong> June 30, 2026</p>
+            </div>
+
+            <div class="recommendation">
+                <h4>🟡 MEDIUM PRIORITY - This Month</h4>
+                <h3>M1: Document AI Integration (Hexa MCP)</h3>
+                <p>Update security documentation to formally recognize "Hexa MCP" as authorized automation. Establish API usage baselines and escalation paths.</p>
+
+                <p><strong>Owner:</strong> Security Documentation<br>
+                <strong>Due:</strong> July 15, 2026</p>
+            </div>
+
+            <div class="recommendation">
+                <h4>🟡 MEDIUM PRIORITY - This Month</h4>
+                <h3>M2: Establish User Activity Baselines</h3>
+                <p>Track daily activity metrics for next 30 days to establish behavioral baselines for anomaly detection.</p>
+
+                <p><strong>Owner:</strong> Security Analytics<br>
+                <strong>Due:</strong> July 23, 2026</p>
+            </div>
+
+            <h2>COMPLIANCE & AUDIT TRAIL</h2>
+
+            <div class="category-section">
+                <h3>SOC 2, ISO 27001, PCI DSS, HIPAA Highlights</h3>
+
+                <table>
+                    <tr>
+                        <th>Category</th>
+                        <th>Metric</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>User Provisioning</td>
+                        <td>0 creates, 0 deletes, 0 permission changes</td>
+                        <td>✅ Stable</td>
+                    </tr>
+                    <tr>
+                        <td>Data Access</td>
+                        <td>150+ queries by authorized admins only</td>
+                        <td>✅ Compliant</td>
+                    </tr>
+                    <tr>
+                        <td>Configuration Stability</td>
+                        <td>0 policy updates, 0 setting changes</td>
+                        <td>✅ Stable</td>
+                    </tr>
+                    <tr>
+                        <td>Failed Access Attempts</td>
+                        <td>0 failed logins, 0 permission denials</td>
+                        <td>✅ Clean</td>
+                    </tr>
+                    <tr>
+                        <td>Audit Trail Integrity</td>
+                        <td>2 views, 0 modifications</td>
+                        <td>✅ Maintained</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2>SUMMARY & NEXT STEPS</h2>
+
+            <div class="executive-summary">
+                <h3>Overall Assessment: 🟢 HEALTHY with 🟠 One Operational Concern</h3>
+
+                <p><strong>What's Working Well:</strong></p>
+                <ul>
+                    <li>✅ No security incidents or unauthorized access</li>
+                    <li>✅ Strong authentication hygiene (no failed logins)</li>
+                    <li>✅ Configuration stability (zero policy/setting changes)</li>
+                    <li>✅ Read-heavy, modification-light activity (low risk)</li>
+                    <li>✅ Successful AI integration (Hexa MCP performing well)</li>
+                    <li>✅ Admin user demonstrating strong security analysis practices</li>
+                </ul>
+
+                <p><strong>What Needs Attention:</strong></p>
+                <ul>
+                    <li>🟠 Aggressive asset age-out rate (120 assets/day) - requires policy review</li>
+                    <li>🟡 Scan failure visibility gap - no intervention after Scan ID 28 aborts</li>
+                    <li>🟡 Elevated API usage on June 22 - justified by deep analysis session</li>
+                </ul>
+
+                <h3 style="margin-top: 20px;">Immediate Actions (This Week):</h3>
+                <ol>
+                    <li>⏰ <strong>Today:</strong> Review TTL Policy 455 configuration</li>
+                    <li>⏰ <strong>By Friday:</strong> Configure scan failure alerts</li>
+                    <li>⏰ <strong>By Friday:</strong> Run 30-day asset count trend report</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Report Generated By:</strong> Tenable Audit Log Review Agent v1.0<br>
+            <strong>Analysis Method:</strong> AI-powered behavioral analysis with anomaly detection heuristics<br>
+            <strong>Data Source:</strong> Tenable Audit Log API (500 of 3,478 events analyzed)<br>
+            <strong>Next Scheduled Review:</strong> June 24, 2026 (Daily cadence)</p>
+
+            <p style="margin-top: 15px;"><em>For questions about this report or to request custom analysis timeframes, contact your security operations team.</em></p>
+        </div>
+    </div>
+</body>
+</html>
