@@ -46,72 +46,49 @@ This agent helps security teams:
 
 ---
 
-## 🚀 Installation
+## 🚀 Quick Start
 
-### Prerequisites
+### Installation
 
-- **Claude Code** installed ([claude.ai/code](https://claude.ai/code))
-- **Tenable VM or Tenable One** account
-- **API Access Keys** OR **Tenable MCP Server** configured
-- **Administrator role** in Tenable (required for audit log access)
+See **[INSTALL.md](INSTALL.md)** for complete installation and usage instructions.
 
-### Method 1: Install from GitHub (Recommended)
-
+**Quick install:**
 ```bash
-# Clone the repository
+cd ~/.claude/agents
 git clone https://github.com/dpickenstenable/tenable-audit-log-review-agent.git
-
-# Copy agent to Claude Code agents directory
-cp tenable-audit-log-review-agent/agent.md ~/.claude/agents/tenable-audit-log-review.md
-
-# Verify installation
-ls -la ~/.claude/agents/tenable-audit-log-review.md
+cp tenable-audit-log-review-agent/agent.md tenable-audit-log-review.md
 ```
 
-### Method 2: Manual Installation
+### How to Use
 
-1. Download `agent.md` from this repository
-2. Place it in your Claude Code agents directory:
-   - **macOS/Linux:** `~/.claude/agents/tenable-audit-log-review.md`
-   - **Windows:** `%USERPROFILE%\.claude\agents\tenable-audit-log-review.md`
+**You interact with this agent using natural language in Claude Code** - no coding required!
 
-### Verify Installation
-
-```bash
-# In Claude Code, the agent should now be available
-# List available agents to confirm
+Open Claude Code and simply say:
 ```
+Run the daily audit log review
+```
+
+The agent will analyze the last 24 hours of Tenable audit logs and generate a security summary.
+
+**Behind the scenes**, Claude Code executes the agent. You don't need to write JavaScript `Agent()` calls or technical commands - just describe what you want in plain English.
 
 ---
 
-## ⚡ Quick Start
+## 📖 Full Documentation
 
-### Using with Tenable MCP Server (Recommended)
+- **[INSTALL.md](INSTALL.md)** - Complete installation and usage guide
+  - What you need
+  - Step-by-step setup
+  - Authentication options
+  - Natural language examples
+  - Complete walkthrough
+  - 10 advanced usage scenarios
+  - Scheduling daily reviews
+  - SIEM integration
+  - Troubleshooting
+  - Security & privacy
 
-If you have the [Tenable MCP Server](https://github.com/tenable/mcp-server-tenable) configured:
-
-```
-In Claude Code:
-> Run the daily audit log review
-```
-
-The agent will automatically use the MCP server for authentication and data retrieval.
-
-### Using with Direct API Authentication
-
-Set environment variables for Tenable API access:
-
-```bash
-export TENABLE_ACCESS_KEY="your_access_key"
-export TENABLE_SECRET_KEY="your_secret_key"
-```
-
-Then run:
-
-```
-In Claude Code:
-> Run the daily audit log review
-```
+- **[README.md](README.md)** - This file (overview and technical details)
 
 ---
 
