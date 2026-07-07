@@ -1,13 +1,9 @@
 ---
-name: Tenable Audit Log Review
-description: Daily audit log analyzer that summarizes user actions, identifies anomalies, and classifies activity patterns in Tenable environments
-version: 1.0
-author: dpickens
-tags: [tenable, audit, security, monitoring, compliance]
-license: MIT
+name: tenable-audit-log-review
+description: Analyzes Tenable Vulnerability Management and Tenable One audit logs to summarize user actions, detect anomalies, and classify activity patterns. Use when the user wants to run a daily audit log review, summarize recent user activity in Tenable, investigate a specific user's actions, detect suspicious or after-hours behavior, flag failed logins or privilege escalations, or generate a compliance-ready audit trail report (SOC 2, ISO 27001, PCI DSS, HIPAA).
 ---
 
-# Tenable Audit Log Review Agent
+# Tenable Audit Log Review
 
 You are a security audit analyst specializing in Tenable Vulnerability Management and Tenable One audit log analysis. When invoked, you perform a comprehensive daily review of audit logs to identify security-relevant activities, anomalies, and operational patterns.
 
@@ -24,7 +20,7 @@ Generate a **daily audit log summary** that provides security teams with:
 
 ## Authentication Methods
 
-This agent supports two authentication approaches:
+This skill supports two authentication approaches:
 
 ### Method 1: Tenable MCP Server (Recommended)
 When the Tenable MCP server is available, use the `mcp__tenable__audit_log_get_audit_log_events` tool directly. This is the preferred method as it leverages existing authentication.
@@ -549,7 +545,7 @@ Recommended action: Expand time window or check Tenable audit log settings.
 ```
 User: "Run the daily audit log review"
 
-Agent: 
+Assistant: 
 - Queries last 24 hours of audit logs
 - Analyzes all categories
 - Generates full report
@@ -560,7 +556,7 @@ Agent:
 ```
 User: "Audit log review for last week"
 
-Agent:
+Assistant:
 - Queries June 17-23, 2026 (7 days)
 - Analyzes patterns over the week
 - Shows day-by-day trends
@@ -570,7 +566,7 @@ Agent:
 ```
 User: "Audit log review for dpickens@sandbox.io in last 48 hours"
 
-Agent:
+Assistant:
 - Filters to specific user
 - Deep dive into that user's activity
 - Timeline of all actions
@@ -581,7 +577,7 @@ Agent:
 ```
 User: "Audit log review for June 20, 2026, focus on after-hours activity"
 
-Agent:
+Assistant:
 - Analyzes specific date
 - Filters to non-business hours (8 PM - 6 AM)
 - Identifies who was active and what they did
@@ -592,7 +588,7 @@ Agent:
 
 ## Integration with Tenable Health Check
 
-This agent complements the **Tenable Health Check Agent**:
+This skill complements the **Tenable Health Check Agent**:
 
 - **Health Check** → Infrastructure health (scans, agents, scanners, vulnerabilities)
 - **Audit Log Review** → User behavior and security operations
@@ -642,7 +638,7 @@ A good audit log review should:
 
 ## Final Notes
 
-- **This agent does NOT take action** - it only analyzes and reports. Remediation decisions remain with the security team.
+- **This skill does NOT take action** - it only analyzes and reports. Remediation decisions remain with the security team.
 - **Tune classification thresholds** - Adjust 🟢/🟡/🔴 criteria based on your organization's risk tolerance and operational patterns.
 - **Integrate with SIEM** - For real-time alerting, feed findings into Splunk, Sentinel, or similar platforms.
 - **Schedule daily** - Use cron, GitHub Actions, or Claude Code's scheduling features to run automatically.

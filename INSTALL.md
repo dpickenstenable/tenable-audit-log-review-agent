@@ -1,6 +1,6 @@
 # Installation & Usage Guide
 
-This guide explains how to install and run the Tenable Audit Log Review agent in Claude Code.
+This guide explains how to install and invoke the Tenable Audit Log Review skill in Claude Code.
 
 ## What You Need
 
@@ -9,9 +9,9 @@ This guide explains how to install and run the Tenable Audit Log Review agent in
 3. **API Access** - Either Tenable MCP Server OR Tenable API keys
 4. **Permissions** - Administrator role in Tenable (required for audit log access)
 
-## What This Agent Does
+## What This Skill Does
 
-The Tenable Audit Log Review agent is your AI-powered security audit analyst. It automatically reviews Tenable audit logs daily to identify security-relevant activities, detect anomalies, and assess behavioral patterns.
+The Tenable Audit Log Review skill is your AI-powered security audit analyst. It automatically reviews Tenable audit logs daily to identify security-relevant activities, detect anomalies, and assess behavioral patterns.
 
 **Think of it as having a SOC analyst review your Tenable logs every day:**
 - **Authentication monitoring** - Who logged in, from where, when
@@ -34,22 +34,22 @@ The Tenable Audit Log Review agent is your AI-powered security audit analyst. It
 
 ```bash
 # Clone the repository
-cd ~/.claude/agents
 git clone https://github.com/dpickenstenable/tenable-audit-log-review-agent.git
 
-# Copy the agent definition
-cp tenable-audit-log-review-agent/agent.md ~/.claude/agents/tenable-audit-log-review.md
+# Copy the skill directory contents
+mkdir -p ~/.claude/skills/tenable-audit-log-review
+cp -R tenable-audit-log-review-agent/tenable-audit-log-review/* ~/.claude/skills/tenable-audit-log-review/
 
 # Verify installation
-ls -la ~/.claude/agents/tenable-audit-log-review.md
+ls -la ~/.claude/skills/tenable-audit-log-review/SKILL.md
 ```
 
 ### Option 2: Manual Installation
 
-1. Download the `agent.md` file from this repository
-2. Save it to your Claude Code agents directory:
-   - **macOS/Linux:** `~/.claude/agents/tenable-audit-log-review.md`
-   - **Windows:** `%USERPROFILE%\.claude\agents\tenable-audit-log-review.md`
+1. Download the `SKILL.md` file from the `tenable-audit-log-review/` directory in this repository
+2. Save it to your Claude Code skills directory:
+   - **macOS/Linux:** `~/.claude/skills/tenable-audit-log-review/SKILL.md`
+   - **Windows:** `%USERPROFILE%\.claude\skills\tenable-audit-log-review\SKILL.md`
 
 ## Pre-Installation Setup
 
@@ -73,7 +73,7 @@ Choose one of two authentication methods:
 
 #### Method A: Tenable MCP Server (Recommended)
 
-If you have the Tenable MCP Server configured, the agent will automatically use it.
+If you have the Tenable MCP Server configured, the skill will automatically use it.
 
 **Benefits:**
 - Automatic authentication
@@ -103,9 +103,9 @@ $env:TENABLE_SECRET_KEY="your_secret_key_here"
 4. Copy both Access Key and Secret Key
 5. **Required Permissions:** Administrator role
 
-## How to Run the Agent
+## How to Invoke the Skill
 
-The agent runs inside Claude Code conversations. You interact with it using natural language.
+The skill runs inside Claude Code conversations. You interact with it using natural language.
 
 ### Step 1: Start Claude Code
 
@@ -114,26 +114,26 @@ Open Claude Code in your preferred interface:
 - **Desktop:** Launch the Claude Code app
 - **Web:** Visit claude.ai/code
 
-### Step 2: Run the Agent with Natural Language
+### Step 2: Invoke the Skill with Natural Language
 
 In the Claude Code conversation, simply type:
 
 ```
-Run the daily audit log review
+/tenable-audit-log-review
 ```
 
 Or be more specific:
 
 ```
-Use the Tenable Audit Log Review agent to analyze the last 24 hours
+Use the Tenable Audit Log Review skill to analyze the last 24 hours
 of activity and flag any suspicious patterns
 ```
 
-**Behind the scenes**, Claude Code will execute the agent. You don't need to write any JavaScript or technical commands.
+**Behind the scenes**, Claude Code will invoke the skill. You don't need to write any JavaScript or technical commands.
 
 ### Using Opus Model for More Thorough Analysis
 
-By default, agents run with the Sonnet model. For more comprehensive, thorough analysis, you can upgrade to the **Opus model with high effort**.
+By default, skills run with the Sonnet model. For more comprehensive, thorough analysis, you can upgrade to the **Opus model with high effort**.
 
 **When to use Opus:**
 - Compliance audits, security investigations, quarterly access reviews, detecting anomalous behavior patterns
@@ -144,7 +144,7 @@ By default, agents run with the Sonnet model. For more comprehensive, thorough a
 
 **How to use Opus:**
 
-In your Claude Code conversation, specify the model before invoking the agent:
+In your Claude Code conversation, specify the model before invoking the skill:
 
 ```
 Switch to Opus model
@@ -177,9 +177,9 @@ Run the Tenable Audit Log Review with comprehensive anomaly detection
 
 ### What Happens Next
 
-1. **Agent starts** - Claude Code spawns the Tenable Audit Log Review agent
+1. **Skill starts** - Claude Code invokes the Tenable Audit Log Review skill
 2. **Time window determination** - Defaults to last 24 hours
-3. **Log retrieval** - Agent queries Tenable audit log API
+3. **Log retrieval** - The skill queries Tenable audit log API
 4. **Activity categorization** - Groups events into 8 categories
 5. **Pattern analysis** - Detects anomalies and behavioral patterns
 6. **User classification** - Assigns behavioral labels (Normal, Elevated, Aggressive, Suspicious)
@@ -201,12 +201,12 @@ Run the Tenable Audit Log Review with comprehensive anomaly detection
 claude
 ```
 
-**Step 2: Run the agent**
+**Step 2: Invoke the skill**
 ```
-Run the daily audit log review
+/tenable-audit-log-review
 ```
 
-**Step 3: Agent analyzes last 24 hours**
+**Step 3: The skill analyzes last 24 hours**
 ```
 Tenable Audit Log Review - Analyzing last 24 hours...
 
@@ -299,7 +299,7 @@ ANOMALIES & ALERTS
 
 **Step 8: Access the report**
 
-The agent generates:
+The skill generates:
 - Console output (shown above)
 - `Tenable-Audit-Log-Review-2026-06-23.md` - Markdown report
 - Optional: `Tenable-Audit-Log-Review-2026-06-23.html` - Interactive dashboard
@@ -313,7 +313,7 @@ The agent generates:
 Run audit log review for the last 7 days
 ```
 
-The agent will:
+The skill will:
 - Query June 17-23, 2026 (7 days)
 - Show week-over-week trends
 - Identify patterns across the full week
@@ -326,7 +326,7 @@ Audit log review for dpickens@sandbox.io over the last 48 hours.
 Focus on what they accessed and changed.
 ```
 
-The agent will:
+The skill will:
 - Filter to specific user only
 - Create detailed timeline of all actions
 - Analyze behavioral patterns
@@ -339,7 +339,7 @@ Run audit log review for June 20, 2026. Focus on after-hours activity
 and any configuration changes or data exports.
 ```
 
-The agent will:
+The skill will:
 - Analyze specific date
 - Filter to non-business hours (8 PM - 6 AM)
 - Highlight configuration changes and exports
@@ -352,7 +352,7 @@ Run daily audit log review and generate an HTML dashboard for our
 security team meeting
 ```
 
-The agent will:
+The skill will:
 - Perform standard analysis
 - Generate interactive HTML report
 - Include charts and visualizations
@@ -364,7 +364,7 @@ The agent will:
 Run audit log review and export JSON format for ingestion into Splunk
 ```
 
-The agent will:
+The skill will:
 - Perform analysis
 - Generate structured JSON output
 - Format for SIEM compatibility
@@ -377,7 +377,7 @@ Audit log review for last week. Flag any failed authentication attempts
 or repeated login failures.
 ```
 
-The agent will:
+The skill will:
 - Filter authentication events
 - Identify failed attempts
 - Check for brute force patterns (repeated failures then success)
@@ -390,7 +390,7 @@ Run audit log review for Q2 2026 (April 1 - June 30). Include full
 compliance highlights for SOC 2 audit.
 ```
 
-The agent will:
+The skill will:
 - Analyze 3-month period
 - Summarize user provisioning events
 - Track configuration changes
@@ -404,7 +404,7 @@ Daily audit log review with focus on Administrator accounts.
 Flag any privilege escalations or sensitive configuration changes.
 ```
 
-The agent will:
+The skill will:
 - Filter to Administrator role users
 - Highlight user management actions
 - Flag permission changes
@@ -417,7 +417,7 @@ Audit log review for last 24 hours. Show me all API activity and
 identify any unusual patterns or rate limit hits.
 ```
 
-The agent will:
+The skill will:
 - Filter to API-related events
 - Show endpoint usage patterns
 - Identify high-frequency calls
@@ -430,7 +430,7 @@ Run audit log review for last 7 days. Generate HTML dashboard with
 week-over-week comparison and top 3 security concerns for leadership.
 ```
 
-The agent will:
+The skill will:
 - Analyze full week
 - Compare to previous week
 - Highlight trend changes
@@ -548,22 +548,22 @@ The agent will:
 
 ## Troubleshooting
 
-### Issue: "Agent not found"
+### Issue: "Skill not found"
 
-**Problem:** The agent isn't installed correctly.
+**Problem:** The skill isn't installed correctly.
 
 **Solution:**
 ```bash
 # Verify file exists
-ls -la ~/.claude/agents/tenable-audit-log-review.md
+ls -la ~/.claude/skills/tenable-audit-log-review/SKILL.md
 
 # Check frontmatter name field
-head -10 ~/.claude/agents/tenable-audit-log-review.md
+head -10 ~/.claude/skills/tenable-audit-log-review/SKILL.md
 
 # Reinstall if needed
-cd ~/.claude/agents
 git clone https://github.com/dpickenstenable/tenable-audit-log-review-agent.git
-cp tenable-audit-log-review-agent/agent.md tenable-audit-log-review.md
+mkdir -p ~/.claude/skills/tenable-audit-log-review
+cp -R tenable-audit-log-review-agent/tenable-audit-log-review/* ~/.claude/skills/tenable-audit-log-review/
 ```
 
 ### Issue: "API authentication failed - 401 Unauthorized"
@@ -613,7 +613,7 @@ curl -H "X-ApiKeys: accessKey=$TENABLE_ACCESS_KEY; secretKey=$TENABLE_SECRET_KEY
 
 ### Issue: "HTML report not generating"
 
-**Problem:** Agent may default to console/markdown output.
+**Problem:** The skill may default to console/markdown output.
 
 **Solution:**
 Explicitly request HTML:
@@ -637,9 +637,9 @@ Audit logs contain:
 - Redact data if sharing externally
 - Follow data retention policies
 
-### What the Agent Does NOT Access
+### What the Skill Does NOT Access
 
-The agent only reads audit logs. It does **NOT**:
+The skill only reads audit logs. It does **NOT**:
 - Access vulnerability data
 - Read credentials or API keys
 - Modify configurations
@@ -678,7 +678,7 @@ The agent only reads audit logs. It does **NOT**:
 
 ✅ **Investigate Elevated/Aggressive** - Don't ignore warnings
 
-✅ **Document false positives** - Train agent by providing context
+✅ **Document false positives** - Train the skill by providing context
 
 ✅ **Correlate with other logs** - Cross-reference with firewall, EDR
 
@@ -698,11 +698,11 @@ The agent only reads audit logs. It does **NOT**:
 
 ❌ **Don't assume all anomalies are malicious** - Verify before escalating
 
-❌ **Don't skip user feedback** - Tell agent if activity was legitimate
+❌ **Don't skip user feedback** - Tell the skill if activity was legitimate
 
 ❌ **Don't forget to adjust thresholds** - Tune for your environment
 
-❌ **Don't try to run the JavaScript Agent() code yourself** - Let Claude Code handle it
+❌ **Don't try to run any code yourself** - Let Claude Code handle it
 
 ## Scheduling Daily Reviews
 
@@ -713,7 +713,7 @@ The agent only reads audit logs. It does **NOT**:
 crontab -e
 
 # Add daily 8 AM review
-0 8 * * * /usr/local/bin/claude code --agent tenable-audit-log-review "Run daily audit log review"
+0 8 * * * /usr/local/bin/claude "/tenable-audit-log-review Run daily audit log review"
 ```
 
 ### Using GitHub Actions
@@ -733,7 +733,7 @@ jobs:
           TENABLE_ACCESS_KEY: ${{ secrets.TENABLE_ACCESS_KEY }}
           TENABLE_SECRET_KEY: ${{ secrets.TENABLE_SECRET_KEY }}
         run: |
-          claude code --agent tenable-audit-log-review "Run daily audit log review"
+          claude "/tenable-audit-log-review Run daily audit log review"
 ```
 
 ### Email Reports
@@ -743,7 +743,7 @@ jobs:
 # daily-audit-review.sh
 
 # Run review
-claude code --agent tenable-audit-log-review "Run daily audit log review"
+claude "/tenable-audit-log-review Run daily audit log review"
 
 # Email to security team
 mail -s "Daily Tenable Audit Log Review" security@company.com < \
@@ -756,7 +756,7 @@ mail -s "Daily Tenable Audit Log Review" security@company.com < \
 
 ```bash
 # Generate JSON export
-claude code --agent tenable-audit-log-review "Run audit log review and export JSON"
+claude "/tenable-audit-log-review Run audit log review and export JSON"
 
 # Send to Splunk HEC
 curl -k https://splunk:8088/services/collector \
@@ -793,7 +793,7 @@ fi
 3. **Verify elevated activity** - Confirm 🟡 warnings have business justification (5 minutes)
 4. **Archive the report** - Save for compliance and trend analysis
 5. **Follow up on alerts** - Contact users if needed
-6. **Adjust thresholds** - Tune agent based on false positives
+6. **Adjust thresholds** - Tune the skill based on false positives
 7. **Schedule next run** - Set up daily automation
 
 ## Getting Help
@@ -811,4 +811,4 @@ fi
 Run the daily audit log review
 ```
 
-The agent will handle the rest!
+The skill will handle the rest!

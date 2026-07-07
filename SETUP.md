@@ -1,6 +1,6 @@
-# Tenable Audit Log Review Agent - Setup Guide
+# Tenable Audit Log Review Skill - Setup Guide
 
-This guide walks you through setting up the Tenable Audit Log Review Agent from scratch, including all prerequisites and configuration options.
+This guide walks you through setting up the Tenable Audit Log Review skill from scratch, including all prerequisites and configuration options.
 
 ---
 
@@ -53,7 +53,7 @@ This guide walks you through setting up the Tenable Audit Log Review Agent from 
 
 ## Installation
 
-### Step 1: Download the Agent
+### Step 1: Download the Skill
 
 **Option A: Clone from GitHub (Recommended)**
 
@@ -71,44 +71,44 @@ cd tenable-audit-log-review-agent
 2. Click **Code** → **Download ZIP**
 3. Extract the ZIP file
 
-### Step 2: Install the Agent
+### Step 2: Install the Skill
 
-Copy the agent file to Claude Code's agents directory:
+Copy the skill file to Claude Code's skills directory:
 
 **macOS/Linux:**
 ```bash
-# Create agents directory if it doesn't exist
-mkdir -p ~/.claude/agents
+# Create skill directory if it doesn't exist
+mkdir -p ~/.claude/skills/tenable-audit-log-review
 
-# Copy agent file
-cp agent.md ~/.claude/agents/tenable-audit-log-review.md
+# Copy skill directory contents
+cp -R tenable-audit-log-review/* ~/.claude/skills/tenable-audit-log-review/
 
 # Verify installation
-ls -la ~/.claude/agents/tenable-audit-log-review.md
+ls -la ~/.claude/skills/tenable-audit-log-review/SKILL.md
 ```
 
 **Windows (PowerShell):**
 ```powershell
-# Create agents directory if it doesn't exist
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\agents"
+# Create skill directory if it doesn't exist
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.claude\skills\tenable-audit-log-review"
 
-# Copy agent file
-Copy-Item agent.md "$env:USERPROFILE\.claude\agents\tenable-audit-log-review.md"
+# Copy skill directory contents
+Copy-Item -Recurse tenable-audit-log-review\* "$env:USERPROFILE\.claude\skills\tenable-audit-log-review\"
 
 # Verify installation
-Get-Item "$env:USERPROFILE\.claude\agents\tenable-audit-log-review.md"
+Get-Item "$env:USERPROFILE\.claude\skills\tenable-audit-log-review\SKILL.md"
 ```
 
 ### Step 3: Verify Installation
 
-Open Claude Code and check that the agent is available:
+Open Claude Code and check that the skill is available:
 
 ```
 In Claude Code terminal:
-> claude agents list
+> /tenable-audit-log-review
 ```
 
-You should see `Tenable Audit Log Review` in the list.
+You should see the Tenable Audit Log Review skill invoked.
 
 ---
 
@@ -261,16 +261,16 @@ Expected response: JSON with audit log events (or empty array if no recent event
 
 ## First Run
 
-### Test the Agent
+### Test the Skill
 
 Run your first audit log review:
 
 ```
 In Claude Code:
-> Run the daily audit log review
+> /tenable-audit-log-review
 ```
 
-The agent will:
+The skill will:
 1. ✅ Authenticate (via MCP or direct API)
 2. ✅ Retrieve last 24 hours of audit logs
 3. ✅ Analyze events across 8 categories
@@ -283,7 +283,7 @@ The agent will:
 You should see:
 
 ```
-Tenable Audit Log Review Agent starting...
+Tenable Audit Log Review starting...
 
 Analysis Period: [Today's date - 24h] to [Today's date]
 Retrieving audit logs...
@@ -334,7 +334,7 @@ open Tenable-Audit-Log-Review-*.html
 crontab -e
 
 # Add daily 8 AM review
-0 8 * * * cd ~ && /usr/local/bin/claude code --agent tenable-audit-log-review "Run daily audit log review" >> ~/tenable-audit-reviews/$(date +\%Y-\%m-\%d).log 2>&1
+0 8 * * * cd ~ && /usr/local/bin/claude "/tenable-audit-log-review Run daily audit log review" >> ~/tenable-audit-reviews/$(date +\%Y-\%m-\%d).log 2>&1
 ```
 
 Explanation:
@@ -366,10 +366,7 @@ nano ~/Library/LaunchAgents/com.tenable.audit-review.plist
     <key>ProgramArguments</key>
     <array>
         <string>/usr/local/bin/claude</string>
-        <string>code</string>
-        <string>--agent</string>
-        <string>tenable-audit-log-review</string>
-        <string>Run daily audit log review</string>
+        <string>/tenable-audit-log-review Run daily audit log review</string>
     </array>
     <key>StartCalendarInterval</key>
     <dict>
@@ -406,7 +403,7 @@ launchctl load ~/Library/LaunchAgents/com.tenable.audit-review.plist
 4. Trigger: **Daily** at **8:00 AM**
 5. Action: **Start a program**
    - Program: `C:\Program Files\Claude Code\claude.exe`
-   - Arguments: `code --agent tenable-audit-log-review "Run daily audit log review"`
+   - Arguments: `"/tenable-audit-log-review Run daily audit log review"`
    - Start in: `C:\Users\YOUR_USERNAME`
 6. Finish and test:
    - Right-click task → **Run**
@@ -440,7 +437,7 @@ jobs:
           TENABLE_ACCESS_KEY: ${{ secrets.TENABLE_ACCESS_KEY }}
           TENABLE_SECRET_KEY: ${{ secrets.TENABLE_SECRET_KEY }}
         run: |
-          claude code --agent tenable-audit-log-review "Run daily audit log review"
+          claude "/tenable-audit-log-review Run daily audit log review"
       
       - name: Upload Report Artifact
         uses: actions/upload-artifact@v3
@@ -479,8 +476,8 @@ Create a dedicated reports directory:
 # Create directory
 mkdir -p ~/tenable-reports
 
-# Run agent with custom directory
-cd ~/tenable-reports && claude code --agent tenable-audit-log-review "Run daily audit log review"
+# Invoke the skill with custom directory
+cd ~/tenable-reports && claude "/tenable-audit-log-review Run daily audit log review"
 ```
 
 ### Organize by Month
@@ -490,7 +487,7 @@ cd ~/tenable-reports && claude code --agent tenable-audit-log-review "Run daily 
 mkdir -p ~/tenable-reports/$(date +%Y-%m)
 
 # Run and save to monthly folder
-cd ~/tenable-reports/$(date +%Y-%m) && claude code --agent tenable-audit-log-review "Run daily audit log review"
+cd ~/tenable-reports/$(date +%Y-%m) && claude "/tenable-audit-log-review Run daily audit log review"
 ```
 
 Example structure:
@@ -545,23 +542,23 @@ pandoc Tenable-Audit-Log-Review-*.md \
 
 ### Common Issues
 
-#### Issue 1: "Agent not found"
+#### Issue 1: "Skill not found"
 
 **Symptom:**
 ```
-Error: Agent type 'Tenable Audit Log Review' not found
+Error: Skill 'tenable-audit-log-review' not found
 ```
 
 **Solution:**
 ```bash
-# Verify agent file exists
-ls -la ~/.claude/agents/tenable-audit-log-review.md
+# Verify skill file exists
+ls -la ~/.claude/skills/tenable-audit-log-review/SKILL.md
 
 # Check frontmatter format
-head -20 ~/.claude/agents/tenable-audit-log-review.md
+head -20 ~/.claude/skills/tenable-audit-log-review/SKILL.md
 
 # Ensure 'name:' field is correct
-# Should be: name: Tenable Audit Log Review
+# Should be: name: tenable-audit-log-review
 ```
 
 #### Issue 2: "API Authentication Failed"
@@ -634,11 +631,11 @@ Enable verbose logging:
 # Set debug environment variable
 export CLAUDE_DEBUG=true
 
-# Run agent
-claude code --agent tenable-audit-log-review "Run daily audit log review"
+# Invoke the skill
+claude "/tenable-audit-log-review Run daily audit log review"
 
 # Review logs
-tail -f ~/.claude/logs/agent-debug.log
+tail -f ~/.claude/logs/skill-debug.log
 ```
 
 ---
@@ -686,7 +683,7 @@ tail -f ~/.claude/logs/agent-debug.log
 
 ### Custom Classification Thresholds
 
-Edit `agent.md` and adjust thresholds:
+Edit `SKILL.md` and adjust thresholds:
 
 ```markdown
 ## Aggressive Classification Threshold
@@ -701,18 +698,18 @@ For first 30 days, run daily to establish baselines:
 ```bash
 # Day 1-30: Learning mode
 for i in {1..30}; do
-  claude code --agent tenable-audit-log-review "Run daily audit log review"
+  claude "/tenable-audit-log-review Run daily audit log review"
   sleep 86400  # Wait 24 hours
 done
 ```
 
-After 30 days, agent will have learned normal patterns and improve anomaly detection accuracy.
+After 30 days, the skill will have learned normal patterns and improve anomaly detection accuracy.
 
 ---
 
 ## Next Steps
 
-✅ **Agent installed and configured**  
+✅ **Skill installed and configured**  
 ✅ **First report generated**  
 ✅ **Automation scheduled**
 
