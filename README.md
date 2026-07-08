@@ -46,18 +46,32 @@ This skill helps security teams:
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Installation
 
-### Installation
+### Prerequisites
 
-See **[INSTALL.md](INSTALL.md)** for complete installation and usage instructions.
+- **Claude Code** - CLI, desktop app, or web at claude.ai/code
+- **Tenable access** - Tenable VM or Tenable One, reachable via the Tenable MCP Server or Tenable API keys (Administrator role is required for audit log access). See [Configuration](#-configuration) for how to set these up.
 
-**Quick install:**
+### Install the skill
+
+Claude Code skills are installed by copying the skill directory into `~/.claude/skills/<skill-name>/` so that `~/.claude/skills/<skill-name>/SKILL.md` exists:
+
 ```bash
+# 1. Clone this repository
 git clone https://github.com/dpickenstenable/tenable-audit-log-review-agent.git
+
+# 2. Copy the skill so that ~/.claude/skills/tenable-audit-log-review/SKILL.md exists
 mkdir -p ~/.claude/skills/tenable-audit-log-review
-cp -R tenable-audit-log-review-agent/tenable-audit-log-review/* ~/.claude/skills/tenable-audit-log-review/
+cp -r tenable-audit-log-review-agent/tenable-audit-log-review/* ~/.claude/skills/tenable-audit-log-review/
+
+# 3. Verify
+ls ~/.claude/skills/tenable-audit-log-review/SKILL.md
 ```
+
+Restart Claude Code (or start a new session) so it picks up the new skill.
+
+For authentication and integration setup, see the [Configuration](#-configuration) section below.
 
 ### How to Use
 
@@ -71,24 +85,6 @@ Open Claude Code and simply say:
 The skill will analyze the last 24 hours of Tenable audit logs and generate a security summary.
 
 **Behind the scenes**, Claude Code invokes the skill. You don't need to write any code or technical commands - just describe what you want in plain English.
-
----
-
-## 📖 Full Documentation
-
-- **[INSTALL.md](INSTALL.md)** - Complete installation and usage guide
-  - What you need
-  - Step-by-step setup
-  - Authentication options
-  - Natural language examples
-  - Complete walkthrough
-  - 10 advanced usage scenarios
-  - Scheduling daily reviews
-  - SIEM integration
-  - Troubleshooting
-  - Security & privacy
-
-- **[README.md](README.md)** - This file (overview and technical details)
 
 ---
 
